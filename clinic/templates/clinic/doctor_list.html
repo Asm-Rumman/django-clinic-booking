@@ -1,0 +1,18 @@
+{% extends "clinic/base.html" %}
+{% block title %}Doctors - Clinic booking{% endblock %}
+{% block content %}
+  <h1>Book an appointment</h1>
+  <p class="muted">Choose a doctor to see their free time slots.</p>
+  {% for doctor in doctors %}
+    <div class="card">
+      <h2>{{ doctor }}</h2>
+      <p class="muted">
+        Sees patients {{ doctor.work_start|time:"H:i" }} to {{ doctor.work_end|time:"H:i" }},
+        {{ doctor.slot_minutes }}-minute appointments{% if doctor.works_weekends %}, including weekends{% endif %}.
+      </p>
+      <a class="button" href="{% url 'clinic:schedule' doctor.pk %}">View schedule</a>
+    </div>
+  {% empty %}
+    <div class="card">No doctors are available yet. Staff can add some in the admin.</div>
+  {% endfor %}
+{% endblock %}
