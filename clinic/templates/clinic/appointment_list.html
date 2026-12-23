@@ -1,0 +1,50 @@
+{% extends "clinic/base.html" %}
+{% block title %}Appointments - Clinic booking{% endblock %}
+{% block content %}
+  <h1>Appointments</h1>
+  <form method="get" class="card">
+    <label>Status
+      <select name="status">
+        <option value="">All</option>
+        {% for value, label in status_choices %}
+          <option value="{{ value }}"{% if value == selected_status %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Doctor
+      <select name="doctor">
+        <option value="">All</option>
+        {% for doctor in doctors %}
+          <option value="{{ doctor.pk }}"{% if doctor.pk|stringformat:"s" == selected_doctor %} selected{% endif %}>{{ doctor }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+  <div class="card">
+    <table>
+      <thead><tr><th>When</th><th>Doctor</th><th>Patient</th><th>Phone</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for appointment in appointments %}
+          <tr>
+            <td>{{ appointment.start|date:"D j M, H:i" }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.patient.name }}</td>
+            <td>{{ appointment.patient.phone }}</td>
+            <td>{{ appointment.get_status_display }}</td>
+            <td>
+              {% if appointment.status == "booked" and appointment.start > now %}
+                <form method="post" action="{% url 'clinic:cancel_appointment' appointment.pk %}">
+                  {% csrf_token %}
+                  <button class="danger" type="submit">Cancel</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="muted">No appointments match.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
