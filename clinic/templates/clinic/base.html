@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Clinic booking{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #1f2933; }
+    header { background: #0b5394; color: #fff; padding: 0.8rem 1.2rem; display: flex; gap: 1.2rem; align-items: center; }
+    header a { color: #fff; text-decoration: none; }
+    header .brand { font-weight: 700; margin-right: auto; }
+    main { max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; }
+    .card { background: #fff; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .messages { list-style: none; padding: 0; }
+    .messages li { padding: 0.6rem 0.9rem; border-radius: 6px; margin-bottom: 0.5rem; background: #e3f2fd; }
+    .messages .success { background: #e0f5e6; }
+    .messages .error { background: #fde4e4; }
+    .messages .warning { background: #fff4d6; }
+    .slots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .slot { padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid #ccd3db; background: #fff; text-decoration: none; color: inherit; }
+    .slot.available { border-color: #2e7d32; color: #2e7d32; font-weight: 600; }
+    .slot.booked { background: #eceff1; color: #78909c; text-decoration: line-through; }
+    .slot.past { background: #fafafa; color: #b0bec5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.45rem; border-bottom: 1px solid #e4e7eb; }
+    .errorlist { color: #b71c1c; padding-left: 1.1rem; }
+    button, .button { background: #0b5394; color: #fff; border: 0; border-radius: 6px; padding: 0.45rem 0.9rem; cursor: pointer; text-decoration: none; font-size: 1rem; }
+    button.danger { background: #b71c1c; }
+    input, textarea, select { font: inherit; padding: 0.35rem; }
+    .muted { color: #6b7785; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'clinic:doctor_list' %}">Clinic booking</a>
+    <a href="{% url 'clinic:doctor_list' %}">Doctors</a>
+    <a href="{% url 'clinic:appointment_list' %}">Appointments (staff)</a>
+    <a href="{% url 'admin:index' %}">Admin</a>
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
