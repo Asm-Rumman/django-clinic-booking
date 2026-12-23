@@ -1,0 +1,27 @@
+{% extends "clinic/base.html" %}
+{% block title %}{{ doctor }} - Schedule{% endblock %}
+{% block content %}
+  <h1>{{ doctor }}</h1>
+  <div class="card">
+    <p>
+      {% if prev_day %}<a href="?date={{ prev_day|date:'Y-m-d' }}">&larr; Previous day</a>{% endif %}
+      <strong>{{ day|date:"l, j F Y" }}</strong>
+      {% if next_day %}<a href="?date={{ next_day|date:'Y-m-d' }}">Next day &rarr;</a>{% endif %}
+    </p>
+    {% if day_off %}
+      <p class="muted">The doctor does not see patients on this day. Try another date.</p>
+    {% else %}
+      <div class="slots">
+        {% for slot in slots %}
+          {% if slot.state == "available" %}
+            <a class="slot available" href="{% url 'clinic:book' doctor.pk %}?start={{ slot.value }}">{{ slot.label }}</a>
+          {% else %}
+            <span class="slot {{ slot.state }}" title="{{ slot.state|capfirst }}">{{ slot.label }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="muted">Green slots are free. Struck-out slots are taken; grey slots have passed.</p>
+    {% endif %}
+  </div>
+  <p><a href="{% url 'clinic:doctor_list' %}">&larr; All doctors</a></p>
+{% endblock %}
