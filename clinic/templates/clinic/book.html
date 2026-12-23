@@ -1,0 +1,17 @@
+{% extends "clinic/base.html" %}
+{% block title %}Book {{ doctor }}{% endblock %}
+{% block content %}
+  <h1>Book {{ doctor }}</h1>
+  <div class="card">
+    {% if chosen %}
+      <p><strong>{{ chosen|date:"l, j F Y" }}</strong> at <strong>{{ chosen|time:"H:i" }}</strong>
+         ({{ doctor.slot_minutes }} minutes)</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Confirm booking</button>
+      <a href="{% url 'clinic:schedule' doctor.pk %}">Back to schedule</a>
+    </form>
+  </div>
+{% endblock %}
